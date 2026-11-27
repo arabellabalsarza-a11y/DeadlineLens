@@ -1,4 +1,5 @@
 
+
 from datetime import date, timedelta
 
 
@@ -9,6 +10,13 @@ class WorkloadAnalyzer:
         self.__task_manager = task_manager
 
     def get_upcoming_tasks(self, days=7):
+        """Return incomplete tasks due within the specified number of days."""
+        if isinstance(days, bool) or not isinstance(days, int):
+            raise TypeError("Days must be a whole number.")
+
+        if days < 0:
+            raise ValueError("Days cannot be negative.")
+
         today = date.today()
         end_date = today + timedelta(days=days)
 
@@ -19,6 +27,7 @@ class WorkloadAnalyzer:
         ]
 
     def get_overdue_tasks(self):
+        """Return incomplete tasks whose deadlines have passed."""
         today = date.today()
 
         return [
@@ -27,6 +36,7 @@ class WorkloadAnalyzer:
         ]
 
     def calculate_weekly_workload(self):
+        """Calculate estimated hours for incomplete tasks due within seven days."""
         today = date.today()
         end_date = today + timedelta(days=7)
 
@@ -38,6 +48,7 @@ class WorkloadAnalyzer:
         )
 
     def calculate_task_priority(self, task):
+        """Determine the priority of an academic task."""
         if task.is_completed:
             return "Completed"
 
@@ -52,18 +63,37 @@ class WorkloadAnalyzer:
         else:
             return "Low"
 
-    def generate_summary(self):
-        tasks = self.__task_manager.view_tasks()
+    def get_tasks_by_priority(self):
+        """Group academic tasks according to their priority."""
+        priorities = {
+            "High": [],
+            "Medium": [],
+            "Low": [],
+            "Overdue": [],
+            "Completed": []
+        }
 
-        completed = sum(task.is_completed for task in tasks)
-        overdue = len(self.get_overdue_tasks())
-        upcoming = len(self.get_upcoming_tasks())
+        for task in self.__task_manager.view_tasks():
+            priority = self.calculate_task_priority(task)
+            priorities[priority].append(task)
+
+        return priorities
+
+    def generate_summary(self):
+        """Generate an overview of the student's academic workload."""
+        tasks = self.__task_manager.view_tasks()
+        priorities = self.get_tasks_by_priority()
+
+        completed = len(priorities["Completed"])
 
         return {
             "total_tasks": len(tasks),
             "completed_tasks": completed,
             "pending_tasks": len(tasks) - completed,
-            "overdue_tasks": overdue,
-            "upcoming_tasks": upcoming,
+            "overdue_tasks": len(priorities["Overdue"]),
+            "upcoming_tasks": len(self.get_upcoming_tasks()),
+            "high_priority_tasks": len(priorities["High"]),
+            "medium_priority_tasks": len(priorities["Medium"]),
+            "low_priority_tasks": len(priorities["Low"]),
             "weekly_workload_hours": self.calculate_weekly_workload()
         }

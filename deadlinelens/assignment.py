@@ -1,4 +1,5 @@
 
+
 from .task import Task
 
 
@@ -7,7 +8,17 @@ class Assignment(Task):
 
     def __init__(self, title, subject, due_date, assignment_type, estimated_hours):
         super().__init__(title, subject, due_date)
-        self.__assignment_type = assignment_type
+
+        if not isinstance(assignment_type, str) or not assignment_type.strip():
+            raise ValueError("Assignment type must not be empty.")
+
+        if isinstance(estimated_hours, bool) or not isinstance(estimated_hours, (int, float)):
+            raise TypeError("Estimated hours must be a number.")
+
+        if estimated_hours <= 0:
+            raise ValueError("Estimated hours must be greater than zero.")
+
+        self.__assignment_type = assignment_type.strip()
         self.__estimated_hours = estimated_hours
 
     @property

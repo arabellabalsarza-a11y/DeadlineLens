@@ -1,4 +1,5 @@
 
+
 from datetime import date
 
 
@@ -6,8 +7,21 @@ class Task:
     """Represents an academic task with a title, subject, and deadline."""
 
     def __init__(self, title, subject, due_date):
-        self.__title = title
-        self.__subject = subject
+
+        # Validate title
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("Task title must not be empty.")
+
+        # Validate subject
+        if not isinstance(subject, str) or not subject.strip():
+            raise ValueError("Subject must not be empty.")
+
+        # Validate due date
+        if not isinstance(due_date, date):
+            raise TypeError("Due date must be a valid date.")
+
+        self.__title = title.strip()
+        self.__subject = subject.strip()
         self.__due_date = due_date
         self.__is_completed = False
 
@@ -44,6 +58,7 @@ class Task:
     def __eq__(self, other):
         if not isinstance(other, Task):
             return NotImplemented
+
         return (
             self.__title == other.__title
             and self.__subject == other.__subject
@@ -53,4 +68,5 @@ class Task:
     def __lt__(self, other):
         if not isinstance(other, Task):
             return NotImplemented
+
         return self.__due_date < other.__due_date

@@ -1,50 +1,77 @@
 
+
 from datetime import date, timedelta
 
 from deadlinelens import (
-    Task,
     Assignment,
     Exam,
     TaskManager,
     WorkloadAnalyzer
 )
 
-# Create an assignment
-assignment = Assignment(
-    "Research Paper",
-    "Data Science",
+# Create academic tasks for four college subjects
+
+task1 = Assignment(
+    "Python Final Project",
+    "Object-Oriented Programming",
     date.today() + timedelta(days=3),
-    "Written Report",
-    5
+    "Programming Project",
+    8
 )
 
-# Create an exam
-exam = Exam(
-    "Final Examination",
-    "OOP",
+task2 = Assignment(
+    "Statistical Analysis",
+    "Linear and Non-Linear Model",
     date.today() + timedelta(days=5),
-    "Written Exam",
-    "Classes and Inheritance"
+    "Laboratory Activity",
+    4
 )
 
-# Create a task manager
+task3 = Assignment(
+    "Wireframe Submission",
+    "Human-Computer Interaction",
+    date.today() + timedelta(days=2),
+    "Design Project",
+    6
+)
+
+task4 = Exam(
+    "Optimization Examination",
+    "Calculus",
+    date.today() + timedelta(days=7),
+    "Written Examination",
+    "Optimization Problems"
+)
+
+# Create the task manager
 manager = TaskManager()
 
-# Add tasks
-manager.add_task(assignment)
-manager.add_task(exam)
+# Add all academic tasks
+manager.add_task(task1)
+manager.add_task(task2)
+manager.add_task(task3)
+manager.add_task(task4)
 
-# Create workload analyzer
+# Create the workload analyzer
 analyzer = WorkloadAnalyzer(manager)
 
-# Display tasks
-print("=== DEADLINELENS ===")
+# Display all academic tasks
+print("===================================")
+print("          DEADLINELENS")
+print("     ACADEMIC WORKLOAD ANALYZER")
+print("===================================")
 
 for task in manager.view_tasks():
-    print(task.get_details())
+    print("\n" + task.get_details())
     print("Priority:", analyzer.calculate_task_priority(task))
-    print("--------------------")
+    print("-----------------------------------")
 
 # Display workload summary
-print("=== WORKLOAD SUMMARY ===")
-print(analyzer.generate_summary())
+print("\n========== WORKLOAD SUMMARY ==========")
+
+summary = analyzer.generate_summary()
+
+for key, value in summary.items():
+    print(f"{key.replace('_', ' ').title()}: {value}")
+
+print("======================================")
