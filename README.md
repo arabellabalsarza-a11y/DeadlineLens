@@ -9,7 +9,7 @@ DeadlineLens is a Python library designed to help college students organize and 
 - **Task Management** – Add, view, update, and remove academic tasks.
 - **Deadline Monitoring** – Identify upcoming and overdue tasks.
 - **Priority Analysis** – Classify tasks as High, Medium, Low, Overdue, or Completed.
-- **Workload Analysis** – Calculate the estimated number of study hours for upcoming tasks.
+- **Workload Analysis** – Calculate the total estimated study hours of incomplete assignments due from today through the next seven days.
 - **Workload Summary** – Generate a summary of completed, pending, overdue, and upcoming tasks.
 
 ## Project Structure
@@ -90,6 +90,7 @@ print(assignment.get_details())
 print("Priority:", analyzer.calculate_task_priority(assignment))
 print("Summary:", analyzer.generate_summary())
 ```
+**Note:** The current version calculates workload hours using assignments with estimated study hours. Examinations are included in task monitoring and priority analysis but do not contribute to the estimated workload hours.
 
 ## Running Tests
 
