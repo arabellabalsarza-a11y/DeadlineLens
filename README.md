@@ -4,13 +4,31 @@
 
 DeadlineLens is a Python library designed to help college students organize, manage, and monitor their academic workload. It allows users to manage assignments, examinations, and other academic tasks while analyzing deadlines, priorities, and estimated workloads.
 
+
 ## Features
 
 - **Task Management** – Add, view, update, and remove academic tasks.
+- **Assignment and Exam Management** – Organize assignments and examinations with their respective details.
+- **Input Validation** – Prevent invalid or empty task information.
 - **Deadline Monitoring** – Identify upcoming and overdue tasks.
 - **Priority Analysis** – Classify tasks as High, Medium, Low, Overdue, or Completed.
-- **Workload Analysis** – Calculate the estimated number of study hours for upcoming tasks.
-- **Workload Summary** – Generate summaries of completed, pending, overdue, and upcoming tasks.
+- **Workload Analysis** – Calculate estimated study hours for incomplete assignments due within seven days.
+- **Workload Summary** – Generate summaries of total, completed, pending, overdue, and upcoming tasks.
+
+
+## Project Objectives
+
+The main objective of DeadlineLens is to develop a Python-based library that helps students manage their academic tasks and monitor their workloads.
+
+Specifically, the project aims to:
+
+1. Provide a simple way to organize academic assignments and examinations.
+2. Allow users to add, view, update, and remove tasks.
+3. Monitor upcoming and overdue deadlines.
+4. Identify task priorities based on their due dates and completion status.
+5. Calculate estimated weekly workload hours.
+6. Generate summaries of academic tasks and workload information.
+7. Apply Object-Oriented Programming concepts in developing a reusable Python library.
 
 ## Project Structure
 
@@ -62,13 +80,14 @@ cd DeadlineLens
 python demo.py
 ```
 
+
 ## Example Usage
 
 ```python
 from datetime import date, timedelta
-
 from deadlinelens import (
     Assignment,
+    Exam,
     TaskManager,
     WorkloadAnalyzer
 )
@@ -82,9 +101,19 @@ assignment = Assignment(
     5
 )
 
+# Create an examination
+exam = Exam(
+    "Final Examination",
+    "Calculus",
+    date.today() + timedelta(days=7),
+    "Written Examination",
+    "Optimization"
+)
+
 # Manage tasks
 manager = TaskManager()
 manager.add_task(assignment)
+manager.add_task(exam)
 
 # Analyze workload
 analyzer = WorkloadAnalyzer(manager)
@@ -94,23 +123,27 @@ print("Priority:", analyzer.calculate_task_priority(assignment))
 print("Summary:", analyzer.generate_summary())
 ```
 
+
 ## Running Tests
 
-To run the unit tests, execute:
+DeadlineLens includes unit tests to check its classes, methods, input validation, task management, and workload analysis.
+
+To run the tests, execute the following command in the project terminal:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
+
 ## Object-Oriented Programming Concepts
 
 DeadlineLens demonstrates the following Object-Oriented Programming concepts:
 
-- **Encapsulation** – Uses private attributes and properties to control access to object data.
-- **Inheritance** – Assignment and Exam inherit from the Task class.
-- **Polymorphism** – Different task types provide their own implementations of the `get_details()` method.
-- **Composition** – WorkloadAnalyzer works with a TaskManager object to analyze managed tasks.
-- **Dunder Methods** – Implements special methods such as `__repr__()`, `__eq__()`, and `__lt__()`.
+- **Encapsulation** – Uses private attributes and properties to protect and control access to object data.
+- **Inheritance** – Assignment and Exam inherit common attributes and methods from the Task class.
+- **Polymorphism** – Assignment and Exam provide their own implementations of the get_details() method.
+- **Object Relationships** – WorkloadAnalyzer uses a TaskManager object to access and analyze academic tasks.
+- **Dunder Methods** – The Task class implements special methods such as __repr__(), __eq__(), and __lt__() for object representation, comparison, and sorting.
 
 ## Contributors
 
@@ -150,59 +183,60 @@ DeadlineLens aims to make academic task management more organized and help stude
 
 ## UML Class Diagram
 
-The following UML Class Diagram illustrates the structure of DeadlineLens, including its classes, attributes, methods, and relationships.
-
-### Class Structure
+The following diagram illustrates the structure and relationships of the DeadlineLens classes.
 
 ```mermaid
 classDiagram
     direction TB
 
     class Task {
-        -str title
-        -str subject
-        -date due_date
-        -bool is_completed
-        -float estimated_hours
-        +__init__(title, subject, due_date, estimated_hours, is_completed=False)
-        +mark_completed() None
-        +__eq__(other: Task) bool
-        +__str__() str
+        -str __title
+        -str __subject
+        -date __due_date
+        -bool __is_completed
+        +__init__(title, subject, due_date)
+        +mark_complete() None
+        +get_details() str
+        +__repr__() str
+        +__eq__(other) bool
+        +__lt__(other) bool
     }
 
     class Assignment {
-        -str assignment_type
-        +__init__(title, subject, due_date, estimated_hours, assignment_type, is_completed=False)
-        +__str__() str
+        -str __assignment_type
+        -float __estimated_hours
+        +__init__(title, subject, due_date, assignment_type, estimated_hours)
+        +get_details() str
     }
 
     class Exam {
-        -str exam_type
-        -str coverage
-        +__init__(title, subject, due_date, estimated_hours, exam_type, coverage, is_completed=False)
-        +__str__() str
+        -str __exam_type
+        -str __coverage
+        +__init__(title, subject, due_date, exam_type, coverage)
+        +get_details() str
     }
 
     class TaskManager {
-        -__tasks: list~Task~
-        +add_task(task: Task) bool
-        +remove_task(task: Task) bool
-        +update_task(old_task: Task, new_task: Task) bool
-        +view_tasks() list~Task~
+        -list __tasks
+        +add_task(task) None
+        +remove_task(task) bool
+        +update_task(old_task, new_task) bool
+        +view_tasks() list
         +get_task_count() int
     }
 
     class WorkloadAnalyzer {
-        -__task_manager: TaskManager
-        +get_upcoming_tasks(days: int = 7) list~Task~
-        +get_overdue_tasks() list~Task~
+        -TaskManager __task_manager
+        +get_upcoming_tasks(days=7) list
+        +get_overdue_tasks() list
         +calculate_weekly_workload() float
-        +calculate_task_priority(task: Task) str
+        +calculate_task_priority(task) str
         +get_tasks_by_priority() dict
         +generate_summary() dict
     }
 
     Task <|-- Assignment
     Task <|-- Exam
-    TaskManager "1" *-- "1" WorkloadAnalyzer
+
+    TaskManager "1" --> "1" WorkloadAnalyzer : uses
 ```
