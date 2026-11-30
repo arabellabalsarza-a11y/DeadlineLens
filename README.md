@@ -137,6 +137,17 @@ Future improvements may include:
 This project is licensed under the MIT License. See the LICENSE file for details.
 
 
+## Project Overview
+
+DeadlineLens is a Python-based task management library designed to help students organize and monitor their academic responsibilities.
+
+It allows users to manage assignments and examinations by recording their titles, subjects, due dates, completion status, and estimated working hours.
+
+The library also provides workload analysis features that help students identify upcoming tasks, track overdue activities, calculate their weekly workload, and determine task priorities.
+
+DeadlineLens aims to make academic task management more organized and help students become more aware of their deadlines and workload.
+
+
 ## UML Class Diagram
 
 The following UML Class Diagram illustrates the structure of DeadlineLens, including its classes, attributes, methods, and relationships.
