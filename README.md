@@ -135,3 +135,63 @@ Future improvements may include:
 ## License
 
 This project is licensed under the MIT License. See the LICENSE file for details.
+
+
+## UML Class Diagram
+
+The following UML Class Diagram illustrates the structure of DeadlineLens, including its classes, attributes, methods, and relationships.
+
+### Class Structure
+
+```mermaid
+classDiagram
+    direction TB
+
+    class Task {
+        -str title
+        -str subject
+        -date due_date
+        -bool is_completed
+        -float estimated_hours
+        +__init__(title, subject, due_date, estimated_hours, is_completed=False)
+        +mark_completed() None
+        +__eq__(other: Task) bool
+        +__str__() str
+    }
+
+    class Assignment {
+        -str assignment_type
+        +__init__(title, subject, due_date, estimated_hours, assignment_type, is_completed=False)
+        +__str__() str
+    }
+
+    class Exam {
+        -str exam_type
+        -str coverage
+        +__init__(title, subject, due_date, estimated_hours, exam_type, coverage, is_completed=False)
+        +__str__() str
+    }
+
+    class TaskManager {
+        -__tasks: list~Task~
+        +add_task(task: Task) bool
+        +remove_task(task: Task) bool
+        +update_task(old_task: Task, new_task: Task) bool
+        +view_tasks() list~Task~
+        +get_task_count() int
+    }
+
+    class WorkloadAnalyzer {
+        -__task_manager: TaskManager
+        +get_upcoming_tasks(days: int = 7) list~Task~
+        +get_overdue_tasks() list~Task~
+        +calculate_weekly_workload() float
+        +calculate_task_priority(task: Task) str
+        +get_tasks_by_priority() dict
+        +generate_summary() dict
+    }
+
+    Task <|-- Assignment
+    Task <|-- Exam
+    TaskManager "1" *-- "1" WorkloadAnalyzer
+```
