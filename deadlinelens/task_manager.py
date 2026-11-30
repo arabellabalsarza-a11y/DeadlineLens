@@ -7,6 +7,7 @@ class TaskManager:
     """Manages academic tasks in DeadlineLens."""
 
     def __init__(self):
+        """Initializes an empty list of academic tasks."""
         self.__tasks = []
 
     def add_task(self, task):
