@@ -2,7 +2,7 @@
 
 **Academic Workload Analyzer**
 
-DeadlineLens is a Python library designed to help college students organize and monitor their academic workload. It allows users to manage assignments, examinations, and other academic tasks while analyzing deadlines, priorities, and estimated workloads.
+DeadlineLens is a Python library designed to help college students organize, manage, and monitor their academic workload. It allows users to manage assignments, examinations, and other academic tasks while analyzing deadlines, priorities, and estimated workloads.
 
 ## Features
 
@@ -36,24 +36,27 @@ DeadlineLens/
 
 ## Requirements
 
-- Python 3.8 or later
-- Visual Studio Code or another Python development environment
+- Python 3.8 or later (subject to compatibility testing).
+- Git for cloning the repository.
+- A Python development environment.
+
+**Note:** Visual Studio Code is recommended for development but is not required to use the library.
 
 ## Getting Started
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/arabellabalsarza-a11y/DeadlineLens.git
 ```
 
-Navigate to the project folder:
+### 2. Navigate to the Project Folder
 
 ```bash
 cd DeadlineLens
 ```
 
-Run the demonstration program:
+### 3. Run the Demonstration Program
 
 ```bash
 python demo.py
@@ -102,7 +105,7 @@ python -m unittest discover -s tests -v
 
 ## Object-Oriented Programming Concepts
 
-DeadlineLens demonstrates the following OOP concepts:
+DeadlineLens demonstrates the following Object-Oriented Programming concepts:
 
 - **Encapsulation** – Uses private attributes and properties to control access to object data.
 - **Inheritance** – Assignment and Exam inherit from the Task class.
@@ -123,7 +126,12 @@ Developed by:
 
 DeadlineLens is currently under development as part of an Object-Oriented Programming final project.
 
-Future improvements may include additional workload analysis tools, improved task validation, and publication on PyPI.
+Future improvements may include:
+
+- Additional workload analysis tools.
+- Improved task validation.
+- Package distribution through TestPyPI.
+- Official publication on PyPI.
 
 ## License
 

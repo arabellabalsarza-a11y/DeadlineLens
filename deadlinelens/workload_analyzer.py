@@ -1,4 +1,5 @@
 
+
 from datetime import date, timedelta
 
 
@@ -10,7 +11,13 @@ class WorkloadAnalyzer:
         self.__task_manager = task_manager
 
     def get_upcoming_tasks(self, days=7):
-        """Returns incomplete tasks due from today through the given number of days."""
+        """Return incomplete tasks due within the specified number of days."""
+        if isinstance(days, bool) or not isinstance(days, int):
+            raise TypeError("Days must be a whole number.")
+
+        if days < 0:
+            raise ValueError("Days cannot be negative.")
+
         today = date.today()
         end_date = today + timedelta(days=days)
 
@@ -57,19 +64,37 @@ class WorkloadAnalyzer:
         else:
             return "Low"
 
+    def get_tasks_by_priority(self):
+        """Group academic tasks according to their priority."""
+        priorities = {
+            "High": [],
+            "Medium": [],
+            "Low": [],
+            "Overdue": [],
+            "Completed": []
+        }
+
+        for task in self.__task_manager.view_tasks():
+            priority = self.calculate_task_priority(task)
+            priorities[priority].append(task)
+
+        return priorities
+
     def generate_summary(self):
         """Returns a dictionary summarizing tasks and estimated weekly workload."""
         tasks = self.__task_manager.view_tasks()
+        priorities = self.get_tasks_by_priority()
 
-        completed = sum(task.is_completed for task in tasks)
-        overdue = len(self.get_overdue_tasks())
-        upcoming = len(self.get_upcoming_tasks())
+        completed = len(priorities["Completed"])
 
         return {
             "total_tasks": len(tasks),
             "completed_tasks": completed,
             "pending_tasks": len(tasks) - completed,
-            "overdue_tasks": overdue,
-            "upcoming_tasks": upcoming,
+            "overdue_tasks": len(priorities["Overdue"]),
+            "upcoming_tasks": len(self.get_upcoming_tasks()),
+            "high_priority_tasks": len(priorities["High"]),
+            "medium_priority_tasks": len(priorities["Medium"]),
+            "low_priority_tasks": len(priorities["Low"]),
             "weekly_workload_hours": self.calculate_weekly_workload()
         }
