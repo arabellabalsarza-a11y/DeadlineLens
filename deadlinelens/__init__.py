@@ -1,4 +1,6 @@
 
+"""DeadlineLens: A Python library for academic workload analysis."""
+
 from .task import Task
 from .assignment import Assignment
 from .exam import Exam

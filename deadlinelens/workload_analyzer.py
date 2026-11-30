@@ -6,9 +6,11 @@ class WorkloadAnalyzer:
     """Analyzes academic tasks, deadlines, and estimated workload."""
 
     def __init__(self, task_manager):
+        """Initializes the analyzer with a TaskManager object."""
         self.__task_manager = task_manager
 
     def get_upcoming_tasks(self, days=7):
+        """Returns incomplete tasks due from today through the given number of days."""
         today = date.today()
         end_date = today + timedelta(days=days)
 
@@ -19,6 +21,7 @@ class WorkloadAnalyzer:
         ]
 
     def get_overdue_tasks(self):
+        """Returns incomplete tasks whose deadlines have already passed."""
         today = date.today()
 
         return [
@@ -27,6 +30,7 @@ class WorkloadAnalyzer:
         ]
 
     def calculate_weekly_workload(self):
+        """Calculates estimated hours for incomplete tasks due within the next seven days, including today."""
         today = date.today()
         end_date = today + timedelta(days=7)
 
@@ -38,6 +42,7 @@ class WorkloadAnalyzer:
         )
 
     def calculate_task_priority(self, task):
+        """Determines task priority based on its deadline and completion status."""
         if task.is_completed:
             return "Completed"
 
@@ -53,6 +58,7 @@ class WorkloadAnalyzer:
             return "Low"
 
     def generate_summary(self):
+        """Returns a dictionary summarizing tasks and estimated weekly workload."""
         tasks = self.__task_manager.view_tasks()
 
         completed = sum(task.is_completed for task in tasks)
