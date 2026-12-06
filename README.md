@@ -4,7 +4,6 @@
 
 DeadlineLens is a Python library designed to help college students organize, manage, and monitor their academic workload. It allows users to manage assignments, examinations, and other academic tasks while analyzing deadlines, priorities, and estimated workloads.
 
-
 ## Features
 
 - **Task Management** – Add, view, update, and remove academic tasks.
@@ -14,7 +13,6 @@ DeadlineLens is a Python library designed to help college students organize, man
 - **Priority Analysis** – Classify tasks as High, Medium, Low, Overdue, or Completed.
 - **Workload Analysis** – Calculate estimated study hours for incomplete assignments due within seven days.
 - **Workload Summary** – Generate summaries of total, completed, pending, overdue, and upcoming tasks.
-
 
 ## Project Objectives
 
@@ -48,6 +46,7 @@ DeadlineLens/
 │
 ├── demo.py
 ├── README.md
+├── pyproject.toml
 ├── LICENSE
 └── .gitignore
 ```
@@ -74,17 +73,47 @@ git clone https://github.com/arabellabalsarza-a11y/DeadlineLens.git
 cd DeadlineLens
 ```
 
-### 3. Run the Demonstration Program
+### 3. Create a Virtual Environment (Recommended)
+
+```bash
+python -m venv deadlinelens-test-env
+```
+
+Activate the environment:
+
+**Windows PowerShell:**
+
+```powershell
+.\deadlinelens-test-env\Scripts\Activate.ps1
+```
+
+**macOS/Linux:**
+
+```bash
+source deadlinelens-test-env/bin/activate
+```
+
+### 4. Install DeadlineLens
+
+Install the package using pip:
+
+```bash
+python -m pip install .
+```
+
+After installation, the DeadlineLens library can be imported and used in Python programs.
+
+### 5. Run the Demonstration Program
 
 ```bash
 python demo.py
 ```
 
-
 ## Example Usage
 
 ```python
 from datetime import date, timedelta
+
 from deadlinelens import (
     Assignment,
     Exam,
@@ -123,7 +152,6 @@ print("Priority:", analyzer.calculate_task_priority(assignment))
 print("Summary:", analyzer.generate_summary())
 ```
 
-
 ## Running Tests
 
 DeadlineLens includes unit tests to check its classes, methods, input validation, task management, and workload analysis.
@@ -134,6 +162,17 @@ To run the tests, execute the following command in the project terminal:
 python -m unittest discover -s tests -v
 ```
 
+### Testing Results
+
+The project successfully passed all 24 unit tests during the development and testing phase.
+
+Expected summary:
+
+```text
+Ran 24 tests in ...
+
+OK
+```
 
 ## Object-Oriented Programming Concepts
 
@@ -141,45 +180,9 @@ DeadlineLens demonstrates the following Object-Oriented Programming concepts:
 
 - **Encapsulation** – Uses private attributes and properties to protect and control access to object data.
 - **Inheritance** – Assignment and Exam inherit common attributes and methods from the Task class.
-- **Polymorphism** – Assignment and Exam provide their own implementations of the get_details() method.
+- **Polymorphism** – Assignment and Exam provide their own implementations of the `get_details()` method.
 - **Object Relationships** – WorkloadAnalyzer uses a TaskManager object to access and analyze academic tasks.
-- **Dunder Methods** – The Task class implements special methods such as __repr__(), __eq__(), and __lt__() for object representation, comparison, and sorting.
-
-## Contributors
-
-Developed by:
-
-- Arabella Balsarza – Project Leader
-- Jocelle Balansag
-- Faith Braica Del Puerto
-- Cyril Nanual
-
-## Project Status
-
-DeadlineLens is currently under development as part of an Object-Oriented Programming final project.
-
-Future improvements may include:
-
-- Additional workload analysis tools.
-- Improved task validation.
-- Package distribution through TestPyPI.
-- Official publication on PyPI.
-
-## License
-
-This project is licensed under the MIT License. See the LICENSE file for details.
-
-
-## Project Overview
-
-DeadlineLens is a Python-based task management library designed to help students organize and monitor their academic responsibilities.
-
-It allows users to manage assignments and examinations by recording their titles, subjects, due dates, completion status, and estimated working hours.
-
-The library also provides workload analysis features that help students identify upcoming tasks, track overdue activities, calculate their weekly workload, and determine task priorities.
-
-DeadlineLens aims to make academic task management more organized and help students become more aware of their deadlines and workload.
-
+- **Dunder Methods** – The Task class implements special methods such as `__repr__()`, `__eq__()`, and `__lt__()` for object representation, comparison, and sorting.
 
 ## UML Class Diagram
 
@@ -237,6 +240,33 @@ classDiagram
 
     Task <|-- Assignment
     Task <|-- Exam
-
-    TaskManager "1" --> "1" WorkloadAnalyzer : uses
+    TaskManager <-- WorkloadAnalyzer : uses
 ```
+
+## Contributors
+
+Developed by:
+
+- **Arabella Balsarza** – Project Leader
+- Jocelle Balansag
+- Faith Braica Del Puerto
+- Cyril Nanual
+
+## Project Status
+
+DeadlineLens has completed its core development, implementation, documentation, and unit testing requirements as an Object-Oriented Programming final project.
+
+The package was successfully built and installed locally using pip, and all 24 unit tests passed during verification.
+
+### Future Improvements
+
+Future improvements may include:
+
+- Additional workload analysis tools.
+- Improved task validation.
+- Package distribution through TestPyPI.
+- Official publication on PyPI.
+
+## License
+
+This project is licensed under the MIT License. See the LICENSE file for details.
