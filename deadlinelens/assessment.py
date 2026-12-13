@@ -1,4 +1,5 @@
 
+import math
 from .task import Task
 
 
@@ -78,15 +79,19 @@ class Assessment(Task):
                     )
 
             if review_hours is not None:
-                if (
-                    isinstance(review_hours, bool)
-                    or not isinstance(review_hours, (int, float))
-                    or review_hours < 0
-                ):
-                    raise ValueError(
-                        "Review hours cannot be negative."
-                    )
-
+               if (
+                   isinstance(review_hours, bool)
+                   or not isinstance(review_hours, (int, float))
+                   or (
+                   isinstance(review_hours, float)
+                   and not math.isfinite(review_hours)
+                   )
+                   or review_hours < 0
+               ):
+                   raise ValueError(
+                       "Review hours must be finite and non-negative."
+                   )
+                   
             self.__exam_type = exam_type.strip()
             self.__coverage = coverage.strip()
             self.__duration_minutes = duration_minutes
