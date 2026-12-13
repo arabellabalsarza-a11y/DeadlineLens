@@ -53,7 +53,7 @@ class Task:
         )
 
     def __repr__(self):
-        return f"Task({self.__title!r}, {self.__subject!r})"
+        return f"{type(self).__name__}({self.__title!r}, {self.__subject!r})"
 
     def __eq__(self, other):
         if not isinstance(other, Task):
