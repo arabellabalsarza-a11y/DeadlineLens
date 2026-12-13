@@ -160,3 +160,22 @@ class Assessment(Task):
             )
 
         return details
+
+    def __eq__(self, other):
+        if not isinstance(other, Task):
+            return NotImplemented
+
+        return(
+            super().__eq__(other)
+            and self.assessment_kind == getattr(other, "assessment_kind", None)
+        )
+
+    def __hash__(self):
+        return hash((super().__hash__(), self.assessment_kind))
+
+
+
+
+
+
+
