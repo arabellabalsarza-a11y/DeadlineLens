@@ -1,32 +1,26 @@
-# DeadlineLens
+# DeadlineLens: Academic Workload Analyzer
 
-**Academic Workload Analyzer**
+**Version 1.1.0**
 
-DeadlineLens is a Python library designed to help college students organize, manage, and monitor their academic workload. It allows users to manage assignments, examinations, and other academic tasks while analyzing deadlines, priorities, and estimated workloads.
+## Project Overview
+
+DeadlineLens is a Python-based library designed to help college students manage their academic tasks, monitor deadlines, and analyze their workload.
+
+It provides a simple way to organize assignments and examinations, track task completion, identify priorities, and calculate estimated study hours.
+
+The library uses Object-Oriented Programming (OOP) concepts to organize its features into four main classes: `Task`, `Assessment`, `TaskManager`, and `WorkloadAnalyzer`.
 
 ## Features
 
-- **Task Management** – Add, view, update, and remove academic tasks.
-- **Assignment and Exam Management** – Organize assignments and examinations with their respective details.
-- **Input Validation** – Prevent invalid or empty task information.
-- **Deadline Monitoring** – Identify upcoming and overdue tasks.
-- **Priority Analysis** – Classify tasks as High, Medium, Low, Overdue, or Completed.
-- **Workload Analysis** – Calculate estimated study hours for incomplete assignments due within seven days.
-- **Workload Summary** – Generate summaries of total, completed, pending, overdue, and upcoming tasks.
-
-## Project Objectives
-
-The main objective of DeadlineLens is to develop a Python-based library that helps students manage their academic tasks and monitor their workloads.
-
-Specifically, the project aims to:
-
-1. Provide a simple way to organize academic assignments and examinations.
-2. Allow users to add, view, update, and remove tasks.
-3. Monitor upcoming and overdue deadlines.
-4. Identify task priorities based on their due dates and completion status.
-5. Calculate estimated weekly workload hours.
-6. Generate summaries of academic tasks and workload information.
-7. Apply Object-Oriented Programming concepts in developing a reusable Python library.
+- Create and manage academic tasks and assessments.
+- Support both assignments and examinations through the `Assessment` class.
+- Track completed and pending tasks.
+- Search and sort tasks by due date.
+- Monitor upcoming and overdue deadlines.
+- Identify task priorities: High, Medium, Low, Overdue, and Completed.
+- Calculate weekly, total, and remaining workload.
+- Generate an academic workload summary.
+- Keep completed assessments in the task records.
 
 ## Project Structure
 
@@ -36,8 +30,7 @@ DeadlineLens/
 ├── deadlinelens/
 │   ├── __init__.py
 │   ├── task.py
-│   ├── assignment.py
-│   ├── exam.py
+│   ├── assessment.py
 │   ├── task_manager.py
 │   └── workload_analyzer.py
 │
@@ -45,228 +38,122 @@ DeadlineLens/
 │   └── test_deadlinelens.py
 │
 ├── demo.py
+├── UML Diagram.md
 ├── README.md
-├── pyproject.toml
 ├── LICENSE
-└── .gitignore
+└── pyproject.toml
 ```
+
+## Main Classes
+
+### 1. Task
+
+The base class that represents a general academic task. It stores the task title, subject, due date, and completion status.
+
+### 2. Assessment
+
+Inherits from `Task` and represents both assignments and examinations. It stores assessment-specific information depending on its type.
+
+### 3. TaskManager
+
+Manages the academic tasks and assessments. It supports adding, removing, updating, viewing, searching, and sorting tasks.
+
+### 4. WorkloadAnalyzer
+
+Analyzes academic workloads by checking deadlines, calculating estimated hours, identifying priorities, and generating summaries.
+
+## OOP Concepts Used
+
+- **Encapsulation:** Uses private attributes to protect object data.
+- **Inheritance:** The `Assessment` class inherits from the `Task` class.
+- **Polymorphism:** The `Assessment` class overrides the `get_details()` method of `Task`.
+- **Abstraction:** Classes organize related data and operations into clear responsibilities.
 
 ## Requirements
 
-- Python 3.8 or later (subject to compatibility testing).
-- Git for cloning the repository.
-- A Python development environment.
+- Python 3.8 or higher
 
-**Note:** Visual Studio Code is recommended for development but is not required to use the library.
+## Installation
 
-## Getting Started
-
-### 1. Clone the Repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/arabellabalsarza-a11y/DeadlineLens.git
-```
-
-### 2. Navigate to the Project Folder
-
-```bash
 cd DeadlineLens
 ```
 
-### 3. Create a Virtual Environment (Recommended)
-
-```bash
-python -m venv deadlinelens-test-env
-```
-
-Activate the environment:
-
-**Windows PowerShell:**
-
-```powershell
-.\deadlinelens-test-env\Scripts\Activate.ps1
-```
-
-**macOS/Linux:**
-
-```bash
-source deadlinelens-test-env/bin/activate
-```
-
-### 4. Install DeadlineLens
-
-Install the package using pip:
+Install the library:
 
 ```bash
 python -m pip install .
-```
-
-After installation, the DeadlineLens library can be imported and used in Python programs.
-
-### 5. Run the Demonstration Program
-
-```bash
-python demo.py
 ```
 
 ## Example Usage
 
 ```python
 from datetime import date, timedelta
+from deadlinelens import Task, Assessment, TaskManager, WorkloadAnalyzer
 
-from deadlinelens import (
-    Assignment,
-    Exam,
-    TaskManager,
-    WorkloadAnalyzer
-)
-
-# Create an assignment
-assignment = Assignment(
-    "Research Paper",
-    "Data Science",
-    date.today() + timedelta(days=3),
-    "Written Report",
-    5
-)
-
-# Create an examination
-exam = Exam(
-    "Final Examination",
-    "Calculus",
-    date.today() + timedelta(days=7),
-    "Written Examination",
-    "Optimization"
-)
-
-# Manage tasks
 manager = TaskManager()
+
+assignment = Assessment(
+    title="Python Final Project",
+    subject="Object-Oriented Programming",
+    due_date=date.today() + timedelta(days=3),
+    assessment_kind="assignment",
+    assignment_type="Programming Project",
+    estimated_hours=8
+)
+
+exam = Assessment(
+    title="Calculus Final Examination",
+    subject="Calculus",
+    due_date=date.today() + timedelta(days=5),
+    assessment_kind="exam",
+    exam_type="Written Examination",
+    coverage="Applications of Derivatives",
+    duration_minutes=90,
+    review_hours=5
+)
+
 manager.add_task(assignment)
 manager.add_task(exam)
 
-# Analyze workload
 analyzer = WorkloadAnalyzer(manager)
 
 print(assignment.get_details())
-print("Priority:", analyzer.calculate_task_priority(assignment))
-print("Summary:", analyzer.generate_summary())
+print(analyzer.generate_summary())
 ```
 
-## Running Tests
+## Running the Demo
 
-DeadlineLens includes unit tests to check its classes, methods, input validation, task management, and workload analysis.
+Run the demonstration program:
 
-To run the tests, execute the following command in the project terminal:
+```bash
+python demo.py
+```
+
+## Running the Tests
+
+Run the unit tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-### Testing Results
-
-The project successfully passed all 24 unit tests during the development and testing phase.
-
-Expected summary:
-
-```text
-Ran 24 tests in ...
-
-OK
-```
-
-## Object-Oriented Programming Concepts
-
-DeadlineLens demonstrates the following Object-Oriented Programming concepts:
-
-- **Encapsulation** – Uses private attributes and properties to protect and control access to object data.
-- **Inheritance** – Assignment and Exam inherit common attributes and methods from the Task class.
-- **Polymorphism** – Assignment and Exam provide their own implementations of the `get_details()` method.
-- **Object Relationships** – WorkloadAnalyzer uses a TaskManager object to access and analyze academic tasks.
-- **Dunder Methods** – The Task class implements special methods such as `__repr__()`, `__eq__()`, and `__lt__()` for object representation, comparison, and sorting.
+The project has **35 unit tests** covering its main classes and functionalities.
 
 ## UML Class Diagram
 
-The following diagram illustrates the structure and relationships of the DeadlineLens classes.
-
-```mermaid
-classDiagram
-    direction TB
-
-    class Task {
-        -str __title
-        -str __subject
-        -date __due_date
-        -bool __is_completed
-        +__init__(title, subject, due_date)
-        +mark_complete() None
-        +get_details() str
-        +__repr__() str
-        +__eq__(other) bool
-        +__lt__(other) bool
-    }
-
-    class Assignment {
-        -str __assignment_type
-        -float __estimated_hours
-        +__init__(title, subject, due_date, assignment_type, estimated_hours)
-        +get_details() str
-    }
-
-    class Exam {
-        -str __exam_type
-        -str __coverage
-        +__init__(title, subject, due_date, exam_type, coverage)
-        +get_details() str
-    }
-
-    class TaskManager {
-        -list __tasks
-        +add_task(task) None
-        +remove_task(task) bool
-        +update_task(old_task, new_task) bool
-        +view_tasks() list
-        +get_task_count() int
-    }
-
-    class WorkloadAnalyzer {
-        -TaskManager __task_manager
-        +get_upcoming_tasks(days=7) list
-        +get_overdue_tasks() list
-        +calculate_weekly_workload() float
-        +calculate_task_priority(task) str
-        +get_tasks_by_priority() dict
-        +generate_summary() dict
-    }
-
-    Task <|-- Assignment
-    Task <|-- Exam
-    TaskManager <-- WorkloadAnalyzer : uses
-```
+See [UML Diagram.md](UML%20Diagram.md) for the updated UML class diagram showing the four main classes and their relationships.
 
 ## Contributors
 
-Developed by:
-
-- **Arabella Balsarza** – Project Leader
-- Jocelle Balansag
-- Faith Braica Del Puerto
-- Cyril Nanual
-
-## Project Status
-
-DeadlineLens has completed its core development, implementation, documentation, and unit testing requirements as an Object-Oriented Programming final project.
-
-The package was successfully built and installed locally using pip, and all 24 unit tests passed during verification.
-
-### Future Improvements
-
-Future improvements may include:
-
-- Additional workload analysis tools.
-- Improved task validation.
-- Package distribution through TestPyPI.
-- Official publication on PyPI.
+- Balansag, Jocelle L.
+- Balsarza, Arabella C.
+- Del Puerto, Faith Braica G.
+- Nanual, Cyril Jay J.
 
 ## License
 
-This project is licensed under the MIT License. See the LICENSE file for details.
+This project is licensed under the MIT License.
