@@ -19,15 +19,17 @@ class TaskManager:
         self.__tasks.append(task)
         return True
 
-    def remove_task(self, task):
+    def remove_task(self, task):    
         """Remove a task only if it is not completed."""
         if task not in self.__tasks:
             return False
 
-        if task.is_completed:
+        stored = self.__tasks[self.__tasks.index(task)]
+
+        if stored.is_completed:
             raise ValueError("Completed tasks cannot be removed.")
 
-        self.__tasks.remove(task)
+        self.__tasks.remove(stored)
         return True
 
     def update_task(self, old_task, new_task):
@@ -38,13 +40,15 @@ class TaskManager:
         if old_task not in self.__tasks:
             return False
 
-        if old_task.is_completed:
+        index = self.__tasks.index(old_task)
+        stored = self.__tasks[index]
+
+        if stored.is_completed:
             raise ValueError("Completed tasks cannot be replaced.")
 
-        if new_task != old_task and new_task in self.__tasks:
+        if new_task != stored and new_task in self.__tasks:
             raise ValueError("This task already exists.")
 
-        index = self.__tasks.index(old_task)
         self.__tasks[index] = new_task
         return True
 
