@@ -65,6 +65,9 @@ class Task:
             and self.__due_date == other.__due_date
         )
 
+    def __hash__(self):
+        return hash((self.__title, self.__subject, self.__due_date))
+            
     def __lt__(self, other):
         if not isinstance(other, Task):
             return NotImplemented
