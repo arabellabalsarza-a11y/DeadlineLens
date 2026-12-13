@@ -1,14 +1,11 @@
 # DeadlineLens: Academic Workload Analyzer
 
-**Version 1.1.0**
 
 ## Project Overview
 
-DeadlineLens is a Python-based library designed to help college students manage their academic tasks, monitor deadlines, and analyze their workload.
+Managing assignments, projects, and examinations can be challenging for college students, especially when deadlines start to pile up. **DeadlineLens** was developed to make academic task management easier and more organized.
 
-It provides a simple way to organize assignments and examinations, track task completion, identify priorities, and calculate estimated study hours.
-
-The library uses Object-Oriented Programming (OOP) concepts to organize its features into four main classes: `Task`, `Assessment`, `TaskManager`, and `WorkloadAnalyzer`.
+It is a Python-based library that helps students keep track of their academic responsibilities, monitor deadlines, check task priorities, and understand their workload. Through its four main classes, `Task`, `Assessment`, `TaskManager`, and `WorkloadAnalyzer`, DeadlineLens provides a simple way to manage tasks and plan study time more effectively.
 
 ## Features
 
