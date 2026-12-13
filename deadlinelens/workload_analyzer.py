@@ -1,5 +1,4 @@
 
-
 from datetime import date, timedelta
 
 
@@ -7,11 +6,10 @@ class WorkloadAnalyzer:
     """Analyzes academic tasks, deadlines, and estimated workload."""
 
     def __init__(self, task_manager):
-        """Initializes the analyzer with a TaskManager object."""
         self.__task_manager = task_manager
 
     def get_upcoming_tasks(self, days=7):
-        """Return incomplete tasks due within the specified number of days."""
+        """Return incomplete tasks due within the specified days."""
         if isinstance(days, bool) or not isinstance(days, int):
             raise TypeError("Days must be a whole number.")
 
@@ -28,7 +26,7 @@ class WorkloadAnalyzer:
         ]
 
     def get_overdue_tasks(self):
-        """Returns incomplete tasks whose deadlines have already passed."""
+        """Return incomplete tasks whose deadlines have passed."""
         today = date.today()
 
         return [
@@ -37,7 +35,7 @@ class WorkloadAnalyzer:
         ]
 
     def calculate_weekly_workload(self):
-        """Calculates estimated hours for incomplete tasks due within the next seven days, including today."""
+        """Calculate pending workload hours due within seven days."""
         today = date.today()
         end_date = today + timedelta(days=7)
 
@@ -48,8 +46,23 @@ class WorkloadAnalyzer:
             and today <= task.due_date <= end_date
         )
 
+    def calculate_total_workload(self):
+        """Calculate workload hours for all tasks, including completed ones."""
+        return sum(
+            getattr(task, "estimated_hours", 0)
+            for task in self.__task_manager.view_tasks()
+        )
+
+    def calculate_remaining_workload(self):
+        """Calculate workload hours for incomplete tasks."""
+        return sum(
+            getattr(task, "estimated_hours", 0)
+            for task in self.__task_manager.view_tasks()
+            if not task.is_completed
+        )
+
     def calculate_task_priority(self, task):
-        """Determines task priority based on its deadline and completion status."""
+        """Determine the priority of an academic task."""
         if task.is_completed:
             return "Completed"
 
@@ -80,10 +93,43 @@ class WorkloadAnalyzer:
 
         return priorities
 
+    def get_assessment_counts(self):
+        """Count assignments and exams by their completion status."""
+        counts = {
+            "total_assignments": 0,
+            "total_exams": 0,
+            "completed_assignments": 0,
+            "completed_exams": 0,
+            "pending_assignments": 0,
+            "pending_exams": 0
+        }
+
+        for task in self.__task_manager.view_tasks():
+            kind = getattr(task, "assessment_kind", None)
+
+            if kind == "assignment":
+                counts["total_assignments"] += 1
+
+                if task.is_completed:
+                    counts["completed_assignments"] += 1
+                else:
+                    counts["pending_assignments"] += 1
+
+            elif kind == "exam":
+                counts["total_exams"] += 1
+
+                if task.is_completed:
+                    counts["completed_exams"] += 1
+                else:
+                    counts["pending_exams"] += 1
+
+        return counts
+
     def generate_summary(self):
-        """Returns a dictionary summarizing tasks and estimated weekly workload."""
+        """Generate an overview of the student's academic workload."""
         tasks = self.__task_manager.view_tasks()
         priorities = self.get_tasks_by_priority()
+        assessment_counts = self.get_assessment_counts()
 
         completed = len(priorities["Completed"])
 
@@ -96,5 +142,8 @@ class WorkloadAnalyzer:
             "high_priority_tasks": len(priorities["High"]),
             "medium_priority_tasks": len(priorities["Medium"]),
             "low_priority_tasks": len(priorities["Low"]),
-            "weekly_workload_hours": self.calculate_weekly_workload()
+            "weekly_workload_hours": self.calculate_weekly_workload(),
+            "total_estimated_workload_hours": self.calculate_total_workload(),
+            "remaining_workload_hours": self.calculate_remaining_workload(),
+            **assessment_counts
         }
