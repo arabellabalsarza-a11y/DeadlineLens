@@ -38,11 +38,15 @@ class Assessment(Task):
             if (
                 isinstance(estimated_hours, bool)
                 or not isinstance(estimated_hours, (int, float))
-                or estimated_hours <= 0
-            ):
-                raise ValueError(
-                    "Estimated hours must be greater than zero."
+             or (
+                isinstance(estimated_hours, float)
+             and not math.isfinite(estimated_hours)
                 )
+            or estimated_hours <= 0
+     ):
+           raise ValueError(
+             "Estimated hours must be a finite positive number."
+              )
 
             if submission_format is not None and not isinstance(submission_format, str):
                 raise TypeError("Submission format must be a string.")
