@@ -20,19 +20,54 @@ class Assessment(Task):
         duration_minutes=None,
         review_hours=None
     ):
-        super().__init__(title, subject, due_date)
-
         if assessment_kind not in ("assignment", "exam"):
             raise ValueError(
                 "Assessment kind must be 'assignment' or 'exam'."
             )
 
+        # Prevent assignment and exam fields from being mixed.
+        if assessment_kind == "assignment":
+            if any(value is not None for value in (
+                exam_type,
+                coverage,
+                duration_minutes,
+                review_hours
+            )):
+                raise ValueError(
+                    "Exam fields cannot be used for an assignment."
+                )
+
+        else:
+            if any(value is not None for value in (
+                assignment_type,
+                estimated_hours,
+                submission_format,
+                work_mode
+            )):
+                raise ValueError(
+                    "Assignment fields cannot be used for an exam."
+                )
+
+        super().__init__(title, subject, due_date)
+
         self.__assessment_kind = assessment_kind
 
-        if assessment_kind == "assignment":
+        self.__assignment_type = None
+        self.__estimated_hours = None
+        self.__submission_format = None
+        self.__work_mode = None
 
-            if not isinstance(assignment_type, str) or not assignment_type.strip():
-                raise ValueError("Assignment type must not be empty.")
+        self.__exam_type = None
+        self.__coverage = None
+        self.__duration_minutes = None
+        self.__review_hours = None
+
+        if assessment_kind == "assignment":
+            if (
+                not isinstance(assignment_type, str)
+                or not assignment_type.strip()
+            ):
+                raise ValueError("Assignment type is required.")
 
             if (
                 isinstance(estimated_hours, bool)
@@ -47,29 +82,47 @@ class Assessment(Task):
                     "Estimated hours must be a finite positive number."
                 )
 
-            if submission_format is not None and not isinstance(submission_format, str):
-                raise TypeError("Submission format must be a string.")
+            if (
+                submission_format is not None
+                and not isinstance(submission_format, str)
+            ):
+                raise TypeError(
+                    "Submission format must be a string."
+                )
 
-            if work_mode is not None and not isinstance(work_mode, str):
+            if (
+                work_mode is not None
+                and not isinstance(work_mode, str)
+            ):
                 raise TypeError("Work mode must be a string.")
 
             self.__assignment_type = assignment_type.strip()
-            self.__estimated_hours = estimated_hours
-            self.__submission_format = submission_format
-            self.__work_mode = work_mode
+            self.__estimated_hours = float(estimated_hours)
 
-            self.__exam_type = None
-            self.__coverage = None
-            self.__duration_minutes = None
-            self.__review_hours = None
+            self.__submission_format = (
+                submission_format.strip()
+                if submission_format is not None
+                else None
+            )
+
+            self.__work_mode = (
+                work_mode.strip()
+                if work_mode is not None
+                else None
+            )
 
         else:
+            if (
+                not isinstance(exam_type, str)
+                or not exam_type.strip()
+            ):
+                raise ValueError("Exam type is required.")
 
-            if not isinstance(exam_type, str) or not exam_type.strip():
-                raise ValueError("Exam type must not be empty.")
-
-            if not isinstance(coverage, str) or not coverage.strip():
-                raise ValueError("Exam coverage must not be empty.")
+            if (
+                not isinstance(coverage, str)
+                or not coverage.strip()
+            ):
+                raise ValueError("Exam coverage is required.")
 
             if duration_minutes is not None:
                 if (
@@ -78,7 +131,7 @@ class Assessment(Task):
                     or duration_minutes <= 0
                 ):
                     raise ValueError(
-                        "Duration must be a positive whole number."
+                        "Duration must be a positive integer."
                     )
 
             if review_hours is not None:
@@ -98,12 +151,56 @@ class Assessment(Task):
             self.__exam_type = exam_type.strip()
             self.__coverage = coverage.strip()
             self.__duration_minutes = duration_minutes
-            self.__review_hours = review_hours
 
-            self.__assignment_type = None
-            self.__estimated_hours = None
-            self.__submission_format = None
-            self.__work_mode = None
+            self.__review_hours = (
+                float(review_hours)
+                if review_hours is not None
+                else None
+            )
+
+    @classmethod
+    def assignment(
+        cls,
+        title,
+        subject,
+        due_date,
+        assignment_type,
+        estimated_hours,
+        submission_format=None,
+        work_mode=None
+    ):
+        return cls(
+            title,
+            subject,
+            due_date,
+            "assignment",
+            assignment_type=assignment_type,
+            estimated_hours=estimated_hours,
+            submission_format=submission_format,
+            work_mode=work_mode
+        )
+
+    @classmethod
+    def exam(
+        cls,
+        title,
+        subject,
+        due_date,
+        exam_type,
+        coverage,
+        duration_minutes=None,
+        review_hours=None
+    ):
+        return cls(
+            title,
+            subject,
+            due_date,
+            "exam",
+            exam_type=exam_type,
+            coverage=coverage,
+            duration_minutes=duration_minutes,
+            review_hours=review_hours
+        )
 
     @property
     def assessment_kind(self):
@@ -115,11 +212,14 @@ class Assessment(Task):
 
     @property
     def estimated_hours(self):
-        """Return assignment hours or exam review hours."""
         if self.__assessment_kind == "assignment":
             return self.__estimated_hours
 
-        return self.__review_hours or 0
+        return (
+            self.__review_hours
+            if self.__review_hours is not None
+            else 0.0
+        )
 
     @property
     def submission_format(self):
@@ -146,24 +246,28 @@ class Assessment(Task):
         return self.__review_hours
 
     def get_details(self):
-        """Return all assessment information as a formatted string."""
-        details = super().get_details()
-
-        details += f"\nAssessment Kind: {self.__assessment_kind}"
+        details = (
+            f"Task: {self.title}\n"
+            f"Subject: {self.subject}\n"
+            f"Due Date: {self.due_date}\n"
+            f"Estimated Hours: {self.estimated_hours}\n"
+            f"Status: {'Completed' if self.is_completed else 'Pending'}"
+        )
 
         if self.__assessment_kind == "assignment":
             details += (
+                "\nAssessment Kind: Assignment"
                 f"\nAssignment Type: {self.__assignment_type}"
-                f"\nEstimated Hours: {self.__estimated_hours}"
                 f"\nSubmission Format: {self.__submission_format}"
                 f"\nWork Mode: {self.__work_mode}"
             )
 
         else:
             details += (
+                "\nAssessment Kind: Exam"
                 f"\nExam Type: {self.__exam_type}"
                 f"\nCoverage: {self.__coverage}"
-                f"\nDuration: {self.__duration_minutes} minutes"
+                f"\nDuration: {self.__duration_minutes}"
                 f"\nReview Hours: {self.__review_hours}"
             )
 

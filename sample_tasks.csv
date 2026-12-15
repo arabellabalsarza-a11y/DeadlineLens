@@ -1,0 +1,10 @@
+kind,title,subject,due_date,estimated_hours,is_completed,assignment_type,submission_format,work_mode,exam_type,coverage,duration_minutes,review_hours
+assignment,Python Final Project,Object-Oriented Programming,2026-12-18,8,true,Programming Project,Python File,Group,,,,
+assignment,Statistical Analysis,Linear and Non-Linear Model,2026-12-20,4,false,Laboratory Activity,Research Report,Individual,,,,
+assignment,Wireframe Submission,Human-Computer Interaction,2026-12-17,6,false,Design Project,Design File,Group,,,,
+exam,Optimization Examination,Calculus,2026-12-22,,false,,,,Written Examination,Optimization Problems,90,5
+task,Read OOP notes,Object-Oriented Programming,2026-12-16,2,false,,,,,,,
+assignment,Ethics Reflection,Ethics,2026-12-14,2,false,Essay,,,,,,
+task,Practice derivatives,Calculus,2026-12-17,3,false,,,,,,,
+exam,Statistics Quiz,Linear and Non-Linear Model,2026-12-25,,false,,,,Quiz,Regression models,30,4
+task,Review interface principles,Human-Computer Interaction,2026-12-15,1,true,,,,,,,

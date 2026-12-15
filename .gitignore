@@ -223,3 +223,14 @@ __marimo__/
 .streamlit/secrets.toml
 # DeadlineLens local testing folder
 package-test/
+
+# DeadlineLens local testing folder
+package-test/
+deadlinelens-test-env/
+
+# Local virtual environments
+.venv/
+venv/
+
+# VS Code settings (optional)
+.vscode/
