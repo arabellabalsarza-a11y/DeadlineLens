@@ -1,109 +1,94 @@
+from datetime import date
+from pathlib import Path
 
-from datetime import date, timedelta
+import matplotlib.pyplot as plt
 
-from deadlinelens import (
-    Assessment,
-    TaskManager,
-    WorkloadAnalyzer
+from deadlinelens import TaskManager, WorkloadAnalyzer
+from deadlinelens.visualization import (
+    plot_workload_by_subject,
+    plot_completion_status,
+    plot_deadline_workload,
 )
 
-# Create academic assessments for four college subjects
 
-task1 = Assessment(
-    "Python Final Project",
-    "Object-Oriented Programming",
-    date.today() + timedelta(days=3),
-    "assignment",
-    assignment_type="Programming Project",
-    estimated_hours=8,
-    submission_format="Python File",
-    work_mode="Group"
-)
+def main():
+    project = Path(__file__).resolve().parent
+    output = project / "outputs"
+    output.mkdir(exist_ok=True)
+    manager = TaskManager.load_from_csv(project / "sample_tasks.csv")
+    analyzer = WorkloadAnalyzer(manager, as_of=date(2026, 12, 15))
 
-task2 = Assessment(
-    "Statistical Analysis",
-    "Linear and Non-Linear Model",
-    date.today() + timedelta(days=5),
-    "assignment",
-    assignment_type="Laboratory Activity",
-    estimated_hours=4,
-    submission_format="Research Report",
-    work_mode="Individual"
-)
+    print("=" * 50)
+    print("DEADLINELENS | Academic Workload Analyzer")
+    print(f"Reference date: {analyzer.as_of}")
+    print("=" * 50)
 
-task3 = Assessment(
-    "Wireframe Submission",
-    "Human-Computer Interaction",
-    date.today() + timedelta(days=2),
-    "assignment",
-    assignment_type="Design Project",
-    estimated_hours=6,
-    submission_format="Design File",
-    work_mode="Group"
-)
+    # Display tasks and their priorities.
+    print("\nACADEMIC TASKS")
+    for task in manager.sort_tasks_by_due_date():
+        print(f"{task.due_date} | {task.title} | "
+              f"{task.estimated_hours:g} hrs | "
+              f"{analyzer.calculate_task_priority(task)}")
 
-task4 = Assessment(
-    "Optimization Examination",
-    "Calculus",
-    date.today() + timedelta(days=7),
-    "exam",
-    exam_type="Written Examination",
-    coverage="Optimization Problems",
-    duration_minutes=90,
-    review_hours=5
-)
+    # Display descriptive workload statistics.
+    print("\nWORKLOAD SUMMARY")
+    for metric, value in analyzer.generate_summary().items():
+        label = metric.replace("_", " ").title()
+        if isinstance(value, float):
+            print(f"{label}: {value:.2f}")
+        else:
+            print(f"{label}: {value}")
 
-# Create the task manager
-manager = TaskManager()
+    print("\nREMAINING WORKLOAD BY SUBJECT")
+    for subject, hours in analyzer.get_workload_by_subject(pending_only=True).items():
+        print(f"{subject}: {hours:g} hrs")
 
-# Add all academic assessments
-manager.add_task(task1)
-manager.add_task(task2)
-manager.add_task(task3)
-manager.add_task(task4)
+    # Identify the deadline with the most pending work.
+    busiest = analyzer.get_busiest_day()
+    if busiest:
+        day, hours = busiest
+        print(f"\nBusiest upcoming deadline: {day} ({hours:g} hrs)")
+    else:
+        print("\nNo upcoming pending deadlines.")
 
-# Create the workload analyzer
-analyzer = WorkloadAnalyzer(manager)
+    # Compare pending near-term work with a sample study capacity.
+    capacity = 15
+    overload = analyzer.detect_workload_overload(capacity)
+    print("\nWORKLOAD OVERLOAD")
+    print(f"Available study time: {capacity} hrs")
+    print(f"Upcoming and overdue workload: {overload['workload_hours']:g} hrs")
+    print(f"Overloaded: {'Yes' if overload['overloaded'] else 'No'}")
+    print(f"Excess workload: {overload['excess_hours']:g} hrs")
 
-# Display project heading
-print("===================================")
-print("          DEADLINELENS")
-print("     ACADEMIC WORKLOAD ANALYZER")
-print("===================================")
+    print("\nRECOMMENDED TASK ORDER")
+    for number, task in enumerate(analyzer.recommend_tasks(), start=1):
+        print(f"{number}. {task.title} | {task.due_date} | "
+              f"{task.estimated_hours:g} hrs")
 
-# Display all academic assessments
-for task in manager.view_tasks():
-    print("\n" + task.get_details())
-    print("Priority:", analyzer.calculate_task_priority(task))
-    print("-----------------------------------")
+    # Export task records and the analytical summary.
+    manager.save_to_csv(output / "tasks.csv")
+    analyzer.export_summary(output / "workload_summary.csv")
 
-# Demonstrate completed assessment retention
-task1.mark_complete()
+    # Supply only pending tasks to the deadline chart because the current
+    # visualization module groups all tasks by default.
+    pending_manager = TaskManager()
+    for task in manager.view_pending_tasks():
+        pending_manager.add_task(task)
+    pending_analyzer = WorkloadAnalyzer(pending_manager, as_of=analyzer.as_of)
 
-print("\n========== COMPLETED ASSESSMENT ==========")
-print(task1.get_details())
-print("Assessment retained:", task1 in manager.view_tasks())
-print("==========================================")
+    # Generate and save all four visualizations.
+    charts = {
+        "workload_by_subject": plot_workload_by_subject(analyzer),
+        "remaining_by_subject": plot_workload_by_subject(analyzer, pending_only=True),
+        "completion_status": plot_completion_status(analyzer),
+        "deadline_workload": plot_deadline_workload(pending_analyzer),
+    }
+    for name, figure in charts.items():
+        figure.savefig(output / f"{name}.png", dpi=160)
+        plt.close(figure)
 
-# Display workload summary
-print("\n========== WORKLOAD SUMMARY ==========")
+    print(f"\nCSV files and four charts saved in: {output}")
 
-summary = analyzer.generate_summary()
 
-for key, value in summary.items():
-    print(f"{key.replace('_', ' ').title()}: {value}")
-
-print("======================================")
-
-# Display pending and completed assessments
-print("\n========== ASSESSMENT STATUS ==========")
-
-print("\nPending Assessments:")
-for task in manager.view_pending_tasks():
-    print("-", task.title)
-
-print("\nCompleted Assessments:")
-for task in manager.view_completed_tasks():
-    print("-", task.title)
-
-print("=======================================")
+if __name__ == "__main__":
+    main()
