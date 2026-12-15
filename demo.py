@@ -71,19 +71,12 @@ def main():
     manager.save_to_csv(output / "tasks.csv")
     analyzer.export_summary(output / "workload_summary.csv")
 
-    # Supply only pending tasks to the deadline chart because the current
-    # visualization module groups all tasks by default.
-    pending_manager = TaskManager()
-    for task in manager.view_pending_tasks():
-        pending_manager.add_task(task)
-    pending_analyzer = WorkloadAnalyzer(pending_manager, as_of=analyzer.as_of)
-
     # Generate and save all four visualizations.
     charts = {
         "workload_by_subject": plot_workload_by_subject(analyzer),
         "remaining_by_subject": plot_workload_by_subject(analyzer, pending_only=True),
         "completion_status": plot_completion_status(analyzer),
-        "deadline_workload": plot_deadline_workload(pending_analyzer),
+        "deadline_workload": plot_deadline_workload(analyzer),
     }
     for name, figure in charts.items():
         figure.savefig(output / f"{name}.png", dpi=160)
