@@ -1,4 +1,12 @@
+import csv
+from datetime import date
 from .task import Task
+from .assessment import Assessment
+
+
+CSV_FIELDS = ("kind", "title", "subject", "due_date", "estimated_hours",
+              "is_completed", "assignment_type", "submission_format", "work_mode",
+              "exam_type", "coverage", "duration_minutes", "review_hours")
 
 
 class TaskManager:
@@ -97,3 +105,75 @@ class TaskManager:
     def get_completed_count(self):
         """Return the number of completed tasks."""
         return len(self.view_completed_tasks())
+
+
+    def mark_complete(self, task):
+        """Mark the stored task complete; return False if not found."""
+        if task not in self.__tasks:
+            return False
+        self.__tasks[self.__tasks.index(task)].mark_complete()
+        return True
+
+    def reopen_task(self, task):
+        """Reopen a stored task so it can be corrected or removed."""
+        if task not in self.__tasks:
+            return False
+        self.__tasks[self.__tasks.index(task)].mark_pending()
+        return True
+
+    def save_to_csv(self, filename):
+        """Save all tasks, including completed records and assessment metadata."""
+        with open(filename, 'w', newline='', encoding='utf-8') as file:
+            writer = csv.DictWriter(file, fieldnames=CSV_FIELDS)
+            writer.writeheader()
+            for task in self.__tasks:
+                row = {field: getattr(task, field, None) for field in CSV_FIELDS}
+                row['kind'] = getattr(task, 'assessment_kind', 'task')
+                row['due_date'] = task.due_date.isoformat()
+                row['is_completed'] = str(task.is_completed).lower()
+                if row['kind'] == 'exam':
+                    row['estimated_hours'] = None  # derived from review_hours
+                writer.writerow(row)
+
+    @classmethod
+    def load_from_csv(cls, filename):
+        """Return a new manager loaded from a CSV written by save_to_csv()."""
+        manager = cls()
+        with open(filename, newline='', encoding='utf-8-sig') as file:
+            reader = csv.DictReader(file)
+            if reader.fieldnames != list(CSV_FIELDS):
+                raise ValueError('Invalid CSV header; use the sample_tasks.csv format.')
+            for row in reader:
+                try:
+                    if None in row or any(value is None for value in row.values()):
+                        raise ValueError('Incorrect number of columns.')
+                    kind = row['kind']
+                    common = (row['title'], row['subject'], date.fromisoformat(row['due_date']))
+                    assignment_fields = ('assignment_type', 'submission_format', 'work_mode')
+                    exam_fields = ('exam_type', 'coverage', 'duration_minutes', 'review_hours')
+                    if kind == 'task':
+                        if any(row[key] for key in assignment_fields + exam_fields):
+                            raise ValueError('General tasks cannot contain assessment fields.')
+                        task = Task(*common, estimated_hours=float(row['estimated_hours']))
+                    elif kind == 'assignment':
+                        if any(row[key] for key in exam_fields):
+                            raise ValueError('Assignment contains exam fields.')
+                        task = Assessment.assignment(*common, row['assignment_type'],
+                            float(row['estimated_hours']), row['submission_format'] or None,
+                            row['work_mode'] or None)
+                    elif kind == 'exam':
+                        if any(row[key] for key in assignment_fields + ('estimated_hours',)):
+                            raise ValueError('Exam contains assignment fields.')
+                        task = Assessment.exam(*common, row['exam_type'], row['coverage'],
+                            int(row['duration_minutes']) if row['duration_minutes'] else None,
+                            float(row['review_hours']) if row['review_hours'] else None)
+                    else:
+                        raise ValueError('Unknown task kind.')
+                    if row['is_completed'] == 'true':
+                        task.mark_complete()
+                    elif row['is_completed'] != 'false':
+                        raise ValueError('Completion status must be true or false.')
+                    manager.add_task(task)
+                except (ValueError, TypeError) as error:
+                    raise ValueError(f'CSV row {reader.line_num}: {error}') from error
+        return manager
