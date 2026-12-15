@@ -34,9 +34,6 @@ Handles the management of tasks and assessments. It supports adding, updating, r
 ### 4. WorkloadAnalyzer
 Analyzes academic workload by calculating hours, monitoring deadlines, identifying priorities, detecting workload overload, and generating summaries.
 
-### 5. Visualization
-Creates charts using Matplotlib to present workload information and task progress in a more understandable way.
-
 ## Data Visualization
 
 DeadlineLens uses Matplotlib to generate visual representations of academic workload, including:
