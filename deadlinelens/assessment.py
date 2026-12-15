@@ -1,4 +1,3 @@
-
 import math
 from .task import Task
 
@@ -38,15 +37,15 @@ class Assessment(Task):
             if (
                 isinstance(estimated_hours, bool)
                 or not isinstance(estimated_hours, (int, float))
-             or (
-                isinstance(estimated_hours, float)
-             and not math.isfinite(estimated_hours)
+                or (
+                    isinstance(estimated_hours, float)
+                    and not math.isfinite(estimated_hours)
                 )
-            or estimated_hours <= 0
-     ):
-           raise ValueError(
-             "Estimated hours must be a finite positive number."
-              )
+                or estimated_hours <= 0
+            ):
+                raise ValueError(
+                    "Estimated hours must be a finite positive number."
+                )
 
             if submission_format is not None and not isinstance(submission_format, str):
                 raise TypeError("Submission format must be a string.")
@@ -83,19 +82,19 @@ class Assessment(Task):
                     )
 
             if review_hours is not None:
-               if (
-                   isinstance(review_hours, bool)
-                   or not isinstance(review_hours, (int, float))
-                   or (
-                   isinstance(review_hours, float)
-                   and not math.isfinite(review_hours)
-                   )
-                   or review_hours < 0
-               ):
-                   raise ValueError(
-                       "Review hours must be finite and non-negative."
-                   )
-                   
+                if (
+                    isinstance(review_hours, bool)
+                    or not isinstance(review_hours, (int, float))
+                    or (
+                        isinstance(review_hours, float)
+                        and not math.isfinite(review_hours)
+                    )
+                    or review_hours < 0
+                ):
+                    raise ValueError(
+                        "Review hours must be finite and non-negative."
+                    )
+
             self.__exam_type = exam_type.strip()
             self.__coverage = coverage.strip()
             self.__duration_minutes = duration_minutes
@@ -174,16 +173,13 @@ class Assessment(Task):
         if not isinstance(other, Task):
             return NotImplemented
 
-        return(
+        return (
             super().__eq__(other)
             and self.assessment_kind == getattr(other, "assessment_kind", None)
         )
 
     def __hash__(self):
         return hash((super().__hash__(), self.assessment_kind))
-
-
-
 
 
 
