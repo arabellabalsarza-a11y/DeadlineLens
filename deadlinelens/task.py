@@ -1,4 +1,4 @@
-
+import math
 from datetime import date, datetime
 
 
@@ -24,9 +24,9 @@ class Task:
         ):
             raise TypeError("Estimated hours must be a number.")
 
-        if estimated_hours < 0:
-            raise ValueError("Estimated hours cannot be negative.")
-
+        if not math.isfinite(estimated_hours) or estimated_hours < 0:
+            raise ValueError("Estimated hours must be finite and non-negative.")
+    
         self.__title = title.strip()
         self.__subject = subject.strip()
         self.__due_date = due_date
