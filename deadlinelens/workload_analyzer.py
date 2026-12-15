@@ -208,19 +208,21 @@ class WorkloadAnalyzer:
         }
 
     def recommend_tasks(self):
-        """Prioritize overdue tasks, then tasks requiring more effort."""
+        """Prioritize overdue tasks, then rank by effort and deadline proximity."""
         pending_tasks = self.__task_manager.view_pending_tasks()
-
+        
         return sorted(
             pending_tasks,
             key=lambda task: (
                 task.due_date >= self.as_of,
-                -task.estimated_hours,
+                -task.estimated_hours / max(
+                1, (task.due_date - self.as_of).days + 1
+                ),
                 task.due_date,
                 task.title
             )
         )
-
+        
     def calculate_task_priority(self, task):
         if task.is_completed:
             return "Completed"
