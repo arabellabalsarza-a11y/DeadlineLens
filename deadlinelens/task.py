@@ -75,7 +75,7 @@ class Task:
             f"Task(title={self.__title!r}, "
             f"subject={self.__subject!r}, "
             f"due_date={self.__due_date!r}, "
-            f"estimated_hours={self.__estimated_hours!r})"
+            f"estimated_hours={self.estimated_hours!r})"
         )
 
     def __eq__(self, other):
@@ -86,7 +86,7 @@ class Task:
             self.__title == other.__title
             and self.__subject == other.__subject
             and self.__due_date == other.__due_date
-            and self.__estimated_hours == other.__estimated_hours
+            and self.estimated_hours == other.estimated_hours
         )
 
     def __hash__(self):
