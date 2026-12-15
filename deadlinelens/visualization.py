@@ -40,7 +40,7 @@ def plot_deadline_workload(analyzer):
     """Return a bar chart of pending hours grouped by deadline."""
     import matplotlib.pyplot as plt
 
-    workload = analyzer.get_workload_by_date()
+    workload = analyzer.get_workload_by_date(pending_only=True)
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
     if workload:
         labels = [day.strftime("%b %d, %Y") for day in workload]
