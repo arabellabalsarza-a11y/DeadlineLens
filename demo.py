@@ -1,3 +1,5 @@
+"""Demonstrate DeadlineLens using the included sample academic tasks."""
+
 from datetime import date
 from pathlib import Path
 
