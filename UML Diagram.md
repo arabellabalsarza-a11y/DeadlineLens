@@ -45,6 +45,8 @@ classDiagram
         +calculate_remaining_workload()
         +detect_workload_overload()
         +recommend_tasks()
+        +calculate_completion_rate()
+        +calculate_average_workload()
     }
 
     Task <|-- Assessment
