@@ -154,7 +154,7 @@ See [UML Diagram.md](UML%20Diagram.md) for the UML class diagram showing the pro
 - **Project Name:** DeadlineLens
 - **Project Type:** Python Library
 - **Purpose:** Academic Workload Analysis
-- **Version:** 1.1.0
+- **Version:** 1.1.1
 - **License:** MIT License
 
 ## License
