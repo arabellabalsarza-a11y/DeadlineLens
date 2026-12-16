@@ -1,4 +1,3 @@
-
 import csv
 import math
 from datetime import date, datetime, timedelta
