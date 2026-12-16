@@ -24,7 +24,7 @@ CSV_FIELDS = (
 
 
 class TaskManager:
-    """Manages academic tasks and assessments in DeadlineLens."""
+    """Manages academic tasks and assessments in DeadlineLens.""" 
 
     def __init__(self):
         self.__tasks = []
@@ -278,4 +278,4 @@ class TaskManager:
                         f"CSV row {reader.line_num}: {error}"
                     ) from error
 
-        return manager
+        return manager  
